@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spacy-redefiner"
+dynamic = ["version"]
+description = "A spaCy component that finds the entities you define in a plain-English rulebook, using ReDefiNER."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Cibe Hariharan K", email = "cibe@jungroo.com" }, { name = "Sethuraman T A" }, { name = "Jungroo AI Labs" }]
+requires-python = ">=3.10"
+keywords = ["spacy", "spacy-extension", "named-entity-recognition", "ner", "entity-extraction", "rulebook", "pii", "redefiner"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "spacy>=3.7,<4",
+    "redefiner>=1.0.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jungroo-AI/spacy-redefiner"
+Repository = "https://github.com/Jungroo-AI/spacy-redefiner"
+Issues = "https://github.com/Jungroo-AI/spacy-redefiner/issues"
+ReDefiNER = "https://github.com/jungroo-ai/redefiner"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.entry-points.spacy_factories]
+redefiner = "spacy_redefiner.component:make_redefiner"
+
+[tool.setuptools.dynamic]
+version = { attr = "spacy_redefiner.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = ["slow: loads the real model (about 0.8 GB, downloaded once)"]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 120
