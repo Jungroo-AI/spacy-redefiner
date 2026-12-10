@@ -29,6 +29,7 @@ dependencies = [
 Homepage = "https://github.com/Jungroo-AI/spacy-redefiner"
 Repository = "https://github.com/Jungroo-AI/spacy-redefiner"
 Issues = "https://github.com/Jungroo-AI/spacy-redefiner/issues"
+Paper = "https://arxiv.org/abs/2612.14592"
 ReDefiNER = "https://github.com/jungroo-ai/redefiner"
 
 [project.optional-dependencies]

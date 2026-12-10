@@ -9,5 +9,5 @@
 
 from .component import DEFAULT_MODEL, ReDefiNERComponent, make_redefiner, shared_tagger
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["DEFAULT_MODEL", "ReDefiNERComponent", "__version__", "make_redefiner", "shared_tagger"]
